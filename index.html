@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>★ С ДНЁМ РОЖДЕНИЯ, СЕРГЕЙ НИКОЛАЕВИЧ!!! ★</title>
+
+<!-- ============================================================
+     ПРЕДПРОСМОТР В МЕССЕНДЖЕРАХ (Telegram, WhatsApp, Viber, VK)
+     ------------------------------------------------------------
+     Карточка-превью появляется ТОЛЬКО если файл открыт по
+     публичному https-адресу и og:image — реально доступная
+     картинка (абсолютный URL). Локальный file:// не работает.
+
+     1) Загрузите birthday.html и preview.jpg (1200x630) на хостинг
+        (GitHub Pages, Netlify, Vercel, любой веб-сервер).
+     2) Замените https://example.com/... на свои адреса.
+     3) Отправляйте в мессенджер ССЫЛКУ, а не файл.
+     ============================================================ -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="С Днём рождения, Сергей Николаевич!">
+<meta property="og:title" content="★ С ДНЁМ РОЖДЕНИЯ, СЕРГЕЙ НИКОЛАЕВИЧ! ★">
+<meta property="og:description" content="Поздравление с днём рождения — с салютом, денежным дождём, золотыми цепями и львиной мощью! Открывайте 🎉">
+<meta property="og:url" content="https://example.com/birthday.html">
+<meta property="og:image" content="https://example.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="★ С ДНЁМ РОЖДЕНИЯ, СЕРГЕЙ НИКОЛАЕВИЧ! ★">
+<meta name="twitter:description" content="Поздравление с салютом, денежным дождём и золотыми цепями! 🎉">
+<meta name="twitter:image" content="https://example.com/preview.jpg">
+
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Segoe Print", cursive;
+    color: #fff;
+    min-height: 100vh;
+    background: linear-gradient(45deg,
+      #ff0033, #ff7a00, #ffe600, #00ff6a,
+      #00e5ff, #7a00ff, #ff2d95, #ff0033);
+    background-size: 700% 700%;
+    animation: bgMove 8s linear infinite;
+    overflow-x: hidden;
+    position: relative;
+    cursor: crosshair;
+  }
+
+  @keyframes bgMove {
+    to { background-position: 700% 0; }
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle at 50% 45%, transparent 22%, rgba(0,0,0,0.65) 100%);
+  }
+
+  /* ---------- МИГАЮЩАЯ ПЛЁНКА ---------- */
+  .flash {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(255, 0, 255, 0.28));
+    mix-blend-mode: screen;
+    animation: flashPulse 1.3s steps(2, end) infinite;
+  }
+
+  @keyframes flashPulse {
+    0%, 100% { opacity: 0.15; }
+    50% {
+      opacity: 0.7;
+      background: radial-gradient(circle at 50% 50%, transparent 28%, rgba(0, 255, 255, 0.3));
+    }
+  }
+
+  /* ---------- КОНФЕТТИ (канвас) ---------- */
+  #confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ---------- ЦЕПИ ПО УГЛАМ ---------- */
+  .chains {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+  }
+
+  .chain {
+    position: absolute;
+    font-size: clamp(20px, 4vw, 38px);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    filter: drop-shadow(0 0 10px #ffe600) drop-shadow(0 0 20px #ff7a00);
+    animation: chainSpin 14s linear infinite;
+  }
+
+  .chain-tl { top: 12px; left: 10px; transform-origin: top left; }
+  .chain-tr { top: 12px; right: 10px; transform-origin: top right; animation-direction: reverse; }
+  .chain-bl { bottom: 12px; left: 10px; transform-origin: bottom left; animation-direction: reverse; }
+  .chain-br { bottom: 12px; right: 10px; transform-origin: bottom right; }
+
+  @keyframes chainSpin {
+    from { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.12); }
+    to { transform: rotate(360deg) scale(1); }
+  }
+
+  /* ---------- БЕГУЩАЯ СТРОКА ---------- */
+  .marquee {
+    position: relative;
+    z-index: 6;
+    overflow: hidden;
+    white-space: nowrap;
+    background: linear-gradient(90deg, #ffe600, #ff7a00, #ffe600, #ff2d95, #ffe600);
+    background-size: 400% 100%;
+    border-bottom: 4px dashed #ff2d95;
+    box-shadow: 0 0 22px #ffe600, 0 6px 26px rgba(0,0,0,0.5);
+    padding: 8px 0;
+    animation: rainbowSlide 4s linear infinite;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    color: #30003a;
+    text-transform: uppercase;
+    animation: marquee 18s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- ЛЕТАЮЩИЕ ЭМОДЗИ ---------- */
+  .floating {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .floating span {
+    position: absolute;
+    bottom: -100px;
+    filter: drop-shadow(0 0 10px #ffe600) drop-shadow(0 0 18px #ff2d95);
+    animation: floatUp linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(115vh) rotate(0deg); }
+    to { transform: translateY(-130vh) rotate(720deg); }
+  }
+
+  /* ---------- КОНТЕЙНЕР ---------- */
+  .container {
+    position: relative;
+    z-index: 3;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 26px 16px 90px;
+  }
+
+  /* ---------- ШАПКА ---------- */
+  .hero {
+    text-align: center;
+    padding: 18px 8px 6px;
+  }
+
+  .crown {
+    font-size: 54px;
+    display: inline-block;
+    animation: crownBounce 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px #ffe600);
+  }
+
+  @keyframes crownBounce {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-14px) rotate(6deg); }
+  }
+
+  h1 {
+    margin: 6px 0 10px;
+    font-size: clamp(1.8rem, 6.5vw, 4rem);
+    line-height: 1.1;
+    color: #ffe600;
+    letter-spacing: 0.02em;
+    -webkit-text-stroke: 3px #ff2d95;
+    text-shadow:
+      4px 4px 0 #00e5ff,
+      8px 8px 0 #7a00ff,
+      0 0 22px #fff,
+      0 0 44px #ffe600,
+      0 0 70px #ff2d95;
+    animation: titleWobble 1.6s ease-in-out infinite;
+  }
+
+  @keyframes titleWobble {
+    0%, 100% { transform: rotate(-1.6deg) scale(1); }
+    50% { transform: rotate(1.6deg) scale(1.03); }
+  }
+
+  .subtitle {
+    max-width: 760px;
+    margin: 14px auto 6px;
+    color: #fff;
+    font-size: clamp(0.98rem, 2.4vw, 1.15rem);
+    line-height: 1.6;
+    text-shadow: 0 0 10px #000, 0 0 20px #7a00ff;
+  }
+
+  .blink-row {
+    margin-top: 14px;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    letter-spacing: 0.12em;
+    filter: drop-shadow(0 0 14px #ffe600);
+    animation: blinkSoft 1.5s steps(2, end) infinite;
+    word-spacing: 0.08em;
+  }
+
+  .blink-row .hi {
+    display: inline-block;
+    animation: emojiBounce 1.8s ease-in-out infinite;
+  }
+
+  .blink-row .hi:nth-child(2n) { animation-delay: 0.2s; }
+  .blink-row .hi:nth-child(3n) { animation-delay: 0.4s; }
+
+  @keyframes blinkSoft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* ---------- РАДУЖНАЯ РАМКА ---------- */
+  .card-wrap {
+    margin-top: 26px;
+    padding: 7px;
+    border-radius: 40px;
+    background: linear-gradient(90deg,
+      #ff0033, #ff7a00, #ffe600, #00ff6a,
+      #00e5ff, #7a00ff, #ff2d95, #ff0033);
+    background-size: 400% 100%;
+    animation: rainbowSlide 5s linear infinite;
+    box-shadow:
+      0 0 26px #ffe600,
+      0 0 60px #ff2d95,
+      0 0 100px rgba(122, 0, 255, 0.6),
+      0 24px 60px rgba(0,0,0,0.6);
+  }
+
+  @keyframes rainbowSlide {
+    to { background-position: 400% 0; }
+  }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 34px;
+    padding: clamp(20px, 4vw, 44px);
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255, 45, 149, 0.25), transparent 55%),
+      radial-gradient(circle at 85% 100%, rgba(0, 229, 255, 0.22), transparent 55%),
+      rgba(18, 4, 34, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: -70%;
+    width: 60%;
+    height: 240%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+    transform: rotate(22deg);
+    animation: shine 5.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes shine {
+    0% { left: -80%; }
+    55%, 100% { left: 130%; }
+  }
+
+  .card h2 {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: clamp(1.3rem, 4.5vw, 2rem);
+    color: #00e5ff;
+    -webkit-text-stroke: 1.5px #ff2d95;
+    text-shadow: 3px 3px 0 #7a00ff, 0 0 22px #00e5ff;
+    animation: blinkSoft 2.4s steps(2, end) infinite;
+  }
+
+  .card p {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 16px;
+    font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+    line-height: 1.78;
+    text-align: justify;
+    color: #fff8ff;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  .signature {
+    position: relative;
+    z-index: 1;
+    margin-top: 22px;
+    text-align: right;
+    font-style: italic;
+    font-size: 1.06rem;
+    color: #ffe600;
+    text-shadow: 0 0 14px #ff7a00, 2px 2px 0 #ff2d95;
+  }
+
+  /* ---------- ГАЛЕРЕЯ ---------- */
+  .gallery-title {
+    margin: 40px 0 16px;
+    text-align: center;
+    font-size: clamp(1.2rem, 4.2vw, 1.8rem);
+    color: #00ff6a;
+    -webkit-text-stroke: 1.5px #7a00ff;
+    text-shadow: 3px 3px 0 #ff2d95, 0 0 24px #00ff6a;
+    animation: titleWobble 2.2s ease-in-out infinite;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 12px;
+    min-height: 148px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 26px;
+    border: 3px dashed #ffe600;
+    background:
+      linear-gradient(160deg, rgba(255, 230, 0, 0.22), rgba(255, 45, 149, 0.16) 55%, rgba(0, 229, 255, 0.2));
+    box-shadow:
+      0 0 18px #ffe600,
+      0 0 34px rgba(255, 45, 149, 0.55),
+      inset 0 0 26px rgba(255, 230, 0, 0.22);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .gallery-item::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(from 0deg,
+      transparent, rgba(255,230,0,0.35), transparent 28%);
+    animation: spin 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gallery-item:hover,
+  .gallery-item:active {
+    transform: translateY(-8px) scale(1.06) rotate(-1.5deg);
+    border-color: #00e5ff;
+    box-shadow:
+      0 0 30px #00e5ff,
+      0 0 60px #ff2d95,
+      inset 0 0 30px rgba(0, 229, 255, 0.3);
+  }
+
+  .gallery-item:hover::before,
+  .gallery-item:active::before { opacity: 1; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .gallery-item .emoji {
+    position: relative;
+    z-index: 1;
+    display: block;
+    font-size: 2.9rem;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 12px #ffe600) drop-shadow(0 0 20px #ff2d95);
+    animation: emojiBounce 2.2s ease-in-out infinite;
+  }
+
+  .gallery-item .emoji.duo {
+    font-size: 2.2rem;
+    letter-spacing: -0.08em;
+  }
+
+  @keyframes emojiBounce {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-8px) rotate(8deg); }
+  }
+
+  .gallery-item .label {
+    position: relative;
+    z-index: 1;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 10px #7a00ff, 1px 1px 0 #000;
+  }
+
+  /* ---------- КНОПКИ ---------- */
+  .actions {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+  }
+
+  .btn {
+    flex: 1 1 260px;
+    min-height: 64px;
+    padding: 16px 26px;
+    border: 4px solid #fff;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: clamp(1rem, 3.4vw, 1.2rem);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #2a0030;
+    background: linear-gradient(90deg,
+      #ffe600, #ff7a00, #ff2d95, #7a00ff, #00e5ff, #00ff6a, #ffe600);
+    background-size: 400% 100%;
+    animation: rainbowSlide 3s linear infinite, btnWobble 1.8s ease-in-out infinite;
+    box-shadow:
+      0 0 22px #ffe600,
+      0 0 44px #ff2d95,
+      0 12px 30px rgba(0,0,0,0.55);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  @keyframes btnWobble {
+    0%, 100% { transform: rotate(-1.2deg); }
+    50% { transform: rotate(1.2deg); }
+  }
+
+  .btn:active {
+    transform: scale(0.96) rotate(0deg);
+    filter: brightness(1.2);
+    box-shadow: 0 0 34px #fff, 0 0 70px #00e5ff;
+  }
+
+  .note {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #fff;
+    text-shadow: 0 0 10px #000, 0 0 18px #7a00ff;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .stars span {
+    position: absolute;
+    font-size: 22px;
+    filter: drop-shadow(0 0 10px #fff);
+    animation: blinkStar 2s steps(2, end) infinite;
+  }
+
+  @keyframes blinkStar {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  @media (max-width: 640px) {
+    .card p { text-align: left; }
+    .btn { flex: 1 1 100%; }
+    .marquee-inner { font-size: 12px; }
+    .chain { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="flash" aria-hidden="true"></div>
+<div class="floating" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+
+<div class="chains" aria-hidden="true">
+  <span class="chain chain-tl">⛓️📿⛓️📿⛓️</span>
+  <span class="chain chain-tr">💰⛓️💰⛓️💰</span>
+  <span class="chain chain-bl">📿⛓️📿⛓️📿</span>
+  <span class="chain chain-br">💎📿💎📿💎</span>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-inner">
+    ★★★ ПОЗДРАВЛЯЕМ ★★★ С ДНЁМ РОЖДЕНИЯ ★★★ СЕРГЕЙ НИКОЛАЕВИЧ ★★★ ЗДОРОВЬЯ ★ ДЕНЕГ ★ УДАЧИ ★ СИЛЫ 💪 ★ ОГНЯ 🔥 ★ ЛЬВИНОЙ МОЩИ 🦁 ★ СВОБОДЫ 🦅 ★ ШАМПАНСКОГО 🍾 ★ ТАЧЕК 🏎️ ★ ЗОЛОТА 📿 ★★★&nbsp;&nbsp;&nbsp;
+    ★★★ ПОЗДРАВЛЯЕМ ★★★ С ДНЁМ РОЖДЕНИЯ ★★★ СЕРГЕЙ НИКОЛАЕВИЧ ★★★ ЗДОРОВЬЯ ★ ДЕНЕГ ★ УДАЧИ ★ СИЛЫ 💪 ★ ОГНЯ 🔥 ★ ЛЬВИНОЙ МОЩИ 🦁 ★ СВОБОДЫ 🦅 ★ ШАМПАНСКОГО 🍾 ★ ТАЧЕК 🏎️ ★ ЗОЛОТА 📿 ★★★&nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<main class="container">
+  <header class="hero">
+    <div class="crown">👑</div>
+    <h1>Сергей Николаевич!</h1>
+    <p class="subtitle">С днём рождения! Пусть будет всё и сразу — и даже больше!</p>
+    <div class="blink-row">
+      <span class="hi">🤙</span>
+      <span class="hi">👊</span>
+      <span class="hi">✊</span>
+      <span class="hi">💪</span>
+      <span class="hi">🦾</span>
+      <span class="hi">🔥</span>
+      <span class="hi">🦁</span>
+      <span class="hi">🦅</span>
+      <span class="hi">🍾</span>
+      <span class="hi">💰</span>
+      <span class="hi">💎</span>
+      <span class="hi">🏎️</span>
+      <span class="hi">📿</span>
+      <span class="hi">💵</span>
+    </div>
+  </header>
+
+  <div class="card-wrap">
+    <section class="card">
+      <h2>★ Дорогой Сергей Николаевич! ★</h2>
+
+      <p>
+        От всей души поздравляю Вас с днём рождения! Этот праздник — прекрасный повод ещё раз сказать Вам слова искренней признательности, уважения и восхищения. Хочется пожелать Вам, чтобы этот день был наполнен теплом, вниманием близких людей, добрыми словами и улыбками, а наступающий год стал для Вас временем новых радостных событий, уверенных шагов и приятных перемен.
+      </p>
+
+      <p>
+        Прежде всего, желаю Вам крепкого здоровья — такого, которое позволяет жить полной жизнью, не знать усталости от любимого дела и с оптимизмом смотреть в будущее. Пусть каждый день приносит Вам бодрость, хорошее настроение и ощущение внутренней гармонии. Пусть рядом всегда будут люди, которые ценят Вас, поддерживают и радуются Вашим успехам так же искренне, как и Вы радуетесь их достижениям.
+      </p>
+
+      <p>
+        Сергей Николаевич, Вы человек, к которому хочется обращаться с уважением и доверием. Ваши опыт, мудрость, ответственность и умение находить верные решения заслуживают самого глубокого признания. Желаю Вам, чтобы все Ваши начинания получали достойное продолжение, чтобы поставленные цели достигались уверенно и вовремя, а любые трудности встречались с тем спокойствием и достоинством, которые Вам свойственны. Пусть работа приносит не только результаты, но и удовлетворение, а каждый новый день открывает возможность для развития и интересных встреч.
+      </p>
+
+      <p>
+        Особые слова хочется сказать о Ваших близких. Пусть в Вашем доме всегда царят мир, согласие и уют. Пусть дети, родные и друзья радуют Вас своими успехами, заботой и вниманием, а семейные встречи будут тёплыми и светлыми. Желаю Вам как можно больше счастливых моментов, которые хочется вспоминать с улыбкой, и как можно меньше поводов для тревог и огорчений.
+      </p>
+
+      <p>
+        Пусть этот день рождения станет началом прекрасного периода, полного радости, стабильности и благополучия. Желаю Вам неиссякаемой жизненной энергии, душевного спокойствия, верных друзей, надёжных единомышленников и простого человеческого счастья. Пусть каждый год приносит Вам новые причины для гордости и новые поводы для радости, а всё задуманное обязательно сбывается в самое подходящее время.
+      </p>
+
+      <p>
+        С днём рождения, Сергей Николаевич! Здоровья Вам, долгих лет жизни, успехов, тепла и благополучия! Пусть удача сопутствует Вам во всех делах, а сердце всегда остаётся открытым для добрых событий и искренних людей.
+      </p>
+
+      <div class="signature">С уважением и наилучшими пожеланиями! 🤙👊💪🔥🦁🦅🍾</div>
+    </section>
+  </div>
+
+  <h2 class="gallery-title">★ ПРАЗДНИЧНАЯ ГАЛЕРЕЯ СИЛЫ И БОГАТСТВА ★</h2>
+
+  <section class="gallery" aria-label="Праздничные символы">
+    <div class="gallery-item">
+      <span class="emoji">🏎️</span>
+      <span class="label">Дорогие автомобили — к уверенному движению</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji">📿</span>
+      <span class="label">Золотая цепь — к достатку и статусу</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji">💵</span>
+      <span class="label">Пачки денег — к благополучию</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji">💃</span>
+      <span class="label">Элегантный образ — к красоте и празднику</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji">💎</span>
+      <span class="label">Бриллианты — к роскоши и блеску</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji">🛥️</span>
+      <span class="label">Яхта — к отдыху и свободе</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji">🥂</span>
+      <span class="label">Шампанское — к тостам и радости</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji">🏝️</span>
+      <span class="label">Остров — к мечте и достатку</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji duo">💪🦾</span>
+      <span class="label">Сила и мощь — к победам и стойкости</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji duo">🔥🦁</span>
+      <span class="label">Огонь и львиная мощь — к харизме и лидерству</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji duo">🦅🍾</span>
+      <span class="label">Свобода и праздник — к взлёту и тостам</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji duo">🤙👊</span>
+      <span class="label">Уважение и ударная сила — к авторитету</span>
+    </div>
+    <div class="gallery-item">
+      <span class="emoji">✊</span>
+      <span class="label">Твёрдость — к несгибаемому характеру</span>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn" type="button" id="fireBtn">🎉 ЗАПУСТИТЬ САЛЮТ 🎉</button>
+    <button class="btn" type="button" id="moneyBtn">💸 ДЕНЕЖНЫЙ ДОЖДЬ 💸</button>
+  </div>
+
+  <div class="note">Жми по кнопке — конфетти, деньги, золото и мощь полетят прямо из неё 🤑💪🔥</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var canvas = document.getElementById("confetti");
+  var ctx = canvas.getContext("2d");
+
+  var W = 0;
+  var H = 0;
+  var rafId = null;
+  var particles = [];
+  var MAX = 520;
+
+  var COLORS = ["#ffd700", "#fff700", "#ff2d95", "#00e5ff", "#b6ff00", "#ffffff", "#ff7a00", "#9b00ff"];
+  var MONEY = ["💵", "💰", "💎", "📿", "🤑", "💸", "🏎️", "🥂", "🛥️", "💪", "🔥", "🦁", "🦅", "🍾", "🤙", "👊", "✊", "🦾"];
+  var TRAIL = ["💵", "💸", "💰", "$", "💲", "🤑", "💎", "🤙", "👊", "💪", "🔥"];
+
+  function fitCanvas() {
+    var r = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(r.width || window.innerWidth || 320));
+    var h = Math.max(1, Math.round(r.height || window.innerHeight || 480));
+    if (w !== W || h !== H) {
+      W = w;
+      H = h;
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+
+  function pushParticle(p) {
+    if (particles.length >= MAX) particles.shift();
+    particles.push(p);
+  }
+
+  function spawnConfetti(cx, cy, count) {
+    for (var i = 0; i < count; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var sp = 2 + Math.random() * 9;
+      pushParticle({
+        type: "confetti",
+        x: cx,
+        y: cy,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 4,
+        g: 0.16,
+        size: 5 + Math.random() * 9,
+        color: COLORS[(Math.random() * COLORS.length) | 0],
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.42,
+        life: 80 + Math.random() * 90,
+        shape: Math.random() < 0.5 ? "rect" : "circle"
+      });
+    }
+  }
+
+  function spawnTopConfetti(count) {
+    for (var i = 0; i < count; i++) {
+      pushParticle({
+        type: "confetti",
+        x: Math.random() * W,
+        y: -30 - Math.random() * 200,
+        vx: (Math.random() - 0.5) * 3,
+        vy: 2 + Math.random() * 4,
+        g: 0.16,
+        size: 6 + Math.random() * 9,
+        color: COLORS[(Math.random() * COLORS.length) | 0],
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.3,
+        life: 130 + Math.random() * 120,
+        shape: Math.random() < 0.5 ? "rect" : "circle"
+      });
+    }
+  }
+
+  function spawnRain(count) {
+    for (var i = 0; i < count; i++) {
+      pushParticle({
+        type: "emoji",
+        x: Math.random() * W,
+        y: -40 - Math.random() * 220,
+        vx: (Math.random() - 0.5) * 1.6,
+        vy: 1.5 + Math.random() * 3.5,
+        g: 0.02,
+        size: 24 + Math.random() * 24,
+        rot: (Math.random() - 0.5) * 0.6,
+        vr: (Math.random() - 0.5) * 0.14,
+        life: 140 + Math.random() * 130,
+        emoji: MONEY[(Math.random() * MONEY.length) | 0]
+      });
+    }
+  }
+
+  function spawnTrail(x, y) {
+    for (var i = 0; i < 2; i++) {
+      pushParticle({
+        type: "emoji",
+        x: x + (Math.random() - 0.5) * 22,
+        y: y + (Math.random() - 0.5) * 22,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: -1 - Math.random() * 1.8,
+        g: -0.04,
+        size: 14 + Math.random() * 12,
+        rot: (Math.random() - 0.5) * 1,
+        vr: (Math.random() - 0.5) * 0.24,
+        life: 30 + Math.random() * 22,
+        emoji: TRAIL[(Math.random() * TRAIL.length) | 0]
+      });
+    }
+    ensureLoop();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+
+      p.vy += p.g;
+      p.vx *= 0.995;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life -= 1;
+
+      if (p.life <= 0 || p.y > H + 160 || p.y < -220 || p.x < -200 || p.x > W + 200) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.min(1, p.life / 24);
+
+      if (p.type === "emoji") {
+        ctx.font = p.size + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.emoji, 0, 0);
+      } else if (p.shape === "rect") {
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 12;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    if (particles.length > 0) {
+      rafId = requestAnimationFrame(draw);
+    } else {
+      rafId = null;
+      ctx.clearRect(0, 0, W, H);
+    }
+  }
+
+  function ensureLoop() {
+    if (!rafId) rafId = requestAnimationFrame(draw);
+  }
+
+  function centerOf(el) {
+    var r = el.getBoundingClientRect();
+    var cr = canvas.getBoundingClientRect();
+    return {
+      x: r.left + r.width / 2 - cr.left,
+      y: r.top + r.height / 2 - cr.top
+    };
+  }
+
+  function bindButton(el, handler) {
+    if (!el) return;
+    var lastTime = 0;
+
+    function run(e) {
+      if (e && typeof e.button === "number" && e.button !== 0) return;
+      var now = Date.now();
+      if (now - lastTime < 300) return;
+      lastTime = now;
+      fitCanvas();
+      try { handler(); } catch (err) { console.error(err); }
+    }
+
+    if (window.PointerEvent) {
+      el.addEventListener("pointerdown", run, { passive: true });
+    } else {
+      el.addEventListener("touchstart", run, { passive: true });
+      el.addEventListener("click", run);
+    }
+  }
+
+  var fireBtn = document.getElementById("fireBtn");
+  var moneyBtn = document.getElementById("moneyBtn");
+
+  bindButton(fireBtn, function () {
+    var c = centerOf(fireBtn);
+    spawnConfetti(c.x, c.y, 150);
+    spawnTopConfetti(70);
+    ensureLoop();
+  });
+
+  bindButton(moneyBtn, function () {
+    var c = centerOf(moneyBtn);
+    spawnConfetti(c.x, c.y, 90);
+    spawnRain(90);
+    ensureLoop();
+  });
+
+  var lastTrail = 0;
+  function onMove(e) {
+    var now = Date.now();
+    if (now - lastTrail < 40) return;
+    lastTrail = now;
+
+    var cr = canvas.getBoundingClientRect();
+    var x, y;
+    if (e.touches && e.touches[0]) {
+      x = e.touches[0].clientX - cr.left;
+      y = e.touches[0].clientY - cr.top;
+    } else {
+      x = e.clientX - cr.left;
+      y = e.clientY - cr.top;
+    }
+    spawnTrail(x, y);
+  }
+
+  if (window.PointerEvent) {
+    document.addEventListener("pointermove", onMove, { passive: true });
+  } else {
+    document.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("touchmove", onMove, { passive: true });
+  }
+
+  fitCanvas();
+  window.addEventListener("resize", fitCanvas);
+  window.addEventListener("orientationchange", function () {
+    setTimeout(fitCanvas, 250);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", fitCanvas);
+  }
+
+  window.addEventListener("load", function () {
+    fitCanvas();
+    spawnTopConfetti(90);
+    spawnConfetti(W / 2, H * 0.22, 110);
+    ensureLoop();
+  });
+
+  /* ---------- летающие украшения (все новые эмодзи добавлены) ---------- */
+  (function floatingDecor() {
+    var layer = document.querySelector(".floating");
+    var emojis = [
+      "🏎️", "🚘", "📿", "⛓️", "💵", "💰", "✨", "💎",
+      "💃", "🎉", "🤑", "🥂", "🛥️", "🏝️",
+      "🤙", "👊", "✊", "💪", "🦾", "🔥", "🦁", "🦅", "🍾"
+    ];
+    var total = window.innerWidth < 640 ? 26 : 50;
+
+    for (var i = 0; i < total; i++) {
+      var s = document.createElement("span");
+      s.textContent = emojis[(Math.random() * emojis.length) | 0];
+      s.style.left = (Math.random() * 100) + "vw";
+      s.style.fontSize = (20 + Math.random() * 36) + "px";
+      s.style.animationDuration = (9 + Math.random() * 15) + "s";
+      s.style.animationDelay = (-Math.random() * 24) + "s";
+      s.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+      layer.appendChild(s);
+    }
+  })();
+
+  /* ---------- мерцающие звёздочки (тоже с новыми) ---------- */
+  (function twinkles() {
+    var layer = document.querySelector(".stars");
+    var chars = ["✨", "⭐", "💫", "🌟", "🔥", "🦁", "🦅", "💪"];
+    var total = window.innerWidth < 640 ? 12 : 26;
+
+    for (var i = 0; i < total; i++) {
+      var s = document.createElement("span");
+      s.textContent = chars[(Math.random() * chars.length) | 0];
+      s.style.left = (Math.random() * 96) + "vw";
+      s.style.top = (Math.random() * 96) + "vh";
+      s.style.animationDelay = (-Math.random() * 2) + "s";
+      layer.appendChild(s);
+    }
+  })();
+})();
+</script>
+
+</body>
+</html>
